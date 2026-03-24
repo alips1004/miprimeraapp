@@ -120,12 +120,19 @@ abstract class Navegacion {
       case "4":
         print("Esta opción no está disponible");
         return "home";
-     default:
+      default:
         return "principal";
     }
   }
 
+  static Future<String> buscar() async {
+    print("Escribe el nombre o el id del pokemon que quieres buscar");
+    String respuesta = stdin.readLineSync() ?? "Error";
+    await Pokemon.obtenerPokemon(respuesta);
+    return "buscar";
+  }
   static bool _opcionInvalida(String opcion, int numero) {
-    return (int.tryParse(opcion) ?? 0) > numero || (int.tryParse(opcion) ?? 0) < 1;
+    return (int.tryParse(opcion) ?? 0) > numero ||
+        (int.tryParse(opcion) ?? 0) < 1;
   }
 }
