@@ -6,11 +6,12 @@ class Usuario {
   String? nombre;
   String? nick;
   String? password;
+  int monedas = 0;
 
   //Necesitamos añadir argumentos al método pq necesitamos información del exterior
   //El primer "this.usuario" se refiere al usuario de la clase y "usuario" al de main.
 
-  Usuario(this.idusuario, this.nombre, this.nick, this.password);
+  Usuario(this.idusuario, this.nombre, this.nick, this.password, this.monedas);
 
   static Future<bool> registro(Map<String, String> datos) async {
     MySqlConnection conn = await DataBase.obtenerConexion();
@@ -26,8 +27,8 @@ class Usuario {
     }
     //Como el usuario no existe, lo registramos
     await conn.query(
-      "INSERT INTO users (nombre, nick, password) VALUES(?,?,?)",
-      [datos['nombre'], datos['nick'], datos['password']],
+      "INSERT INTO users (nombre, nick, password, monedas) VALUES(?,?,?,?)",
+      [datos['nombre'], datos['nick'], datos['password'], 100],
     );
     await conn.close();
     return true;
